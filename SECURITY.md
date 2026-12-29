@@ -23,4 +23,6 @@ Revisão 2026-12-29 (ordem "100% de segurança em todas poc", frente das bibliot
 ## Resíduos declarados
 - Ingestão/listagem/busca não têm autenticação própria (só o DELETE tem
   chave): bind loopback por padrão; quem expuser precisa de autenticação e
-  rate-limit na frente. Swagger/OpenAPI seguem ligados para uso local.
+  rate-limit na frente. Swagger/OpenAPI seguem ligados para uso local; `robots.txt` com
+  `Disallow: /` acompanha o jar. Sem página própria: OG/favicon/sitemap/UX
+  não se aplicam a esta biblioteca.
