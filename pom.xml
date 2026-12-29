@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.2</version>
+        <version>4.1.4</version>
         <relativePath/>
     </parent>
     <groupId>dev.henrique</groupId>
@@ -17,6 +17,11 @@
         <lombok.version>1.18.48</lombok.version>
     <springdoc-openapi-starter-webmvc-ui.version>3.2.0</springdoc-openapi-starter-webmvc-ui.version>
         <testcontainers.version>2.0.5</testcontainers.version>
+        <!-- CVE-2026-142546/142547/150521: Boot 4.1.4 ainda gerencia Jackson vulnerável. -->
+        <jackson-bom.version>3.1.10</jackson-bom.version>
+        <jackson-2-bom.version>2.21.10</jackson-2-bom.version>
+        <!-- CVE-2026-35554 e seguintes: kafka-clients fora da linha 4.1. -->
+        <kafka.version>4.4.0</kafka.version>
     </properties>
     <dependencyManagement>
         <dependencies>
