@@ -84,6 +84,12 @@ class RunnerExtraCoverageTest {
         assertThrows(IllegalArgumentException.class, () -> svc.search(null, "x".repeat(201), null, null, 0, 10));
         assertNotNull(svc.search("  ", "  ", Instant.now(), null, 0, 10));
         assertNotNull(svc.search("s", "q", null, Instant.now(), 0, 10));
+        // Curingas de LIKE escapados antes de chegar ao repositório.
+        svc.search(null, "100%_\\", null, null, 0, 10);
+        org.mockito.ArgumentCaptor<String> queryCaptor = org.mockito.ArgumentCaptor.forClass(String.class);
+        org.mockito.Mockito.verify(repo, org.mockito.Mockito.atLeastOnce())
+                .search(any(), queryCaptor.capture(), any(), any(), any());
+        assertEquals("100\\%\\_\\\\", queryCaptor.getValue());
 
         // delete and deleteCreatedBefore branches
         assertThrows(IllegalArgumentException.class, () -> svc.delete(null, "1"));

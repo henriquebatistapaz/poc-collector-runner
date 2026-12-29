@@ -11,7 +11,7 @@ import org.springframework.data.jpa.repository.Query;
 public interface SocialPostRepository extends JpaRepository<SocialPostEntity, Long> {
     boolean existsBySourceAndExternalId(String source, String externalId);
 
-    List<SocialPostEntity> findAllByOrderByPublishedAtDesc();
+    List<SocialPostEntity> findAllByOrderByPublishedAtDesc(Pageable pageable);
 
     @Query(value = """
             select p from SocialPostEntity p
