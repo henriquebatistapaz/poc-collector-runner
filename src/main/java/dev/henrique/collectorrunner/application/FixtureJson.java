@@ -10,6 +10,9 @@ final class FixtureJson {
     private FixtureJson() {}
 
     static JsonNode read(ObjectMapper mapper, String fixture) {
+        if (fixture == null || fixture.length() > 1_000_000) {
+            throw new IllegalArgumentException("Fixture exceeds the size limit");
+        }
         try {
             JsonNode root = mapper.readTree(fixture);
             if (root == null || !root.isObject()) {
