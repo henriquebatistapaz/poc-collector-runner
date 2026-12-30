@@ -21,8 +21,9 @@ Revisão 2026-12-29 (ordem "100% de segurança em todas poc", frente das bibliot
   (CVE-2026-142546/142547/150521) e kafka-clients 4.4.0 (CVE-2026-35554+).
 
 ## Resíduos declarados
-- Ingestão/listagem/busca não têm autenticação própria (só o DELETE tem
-  chave): bind loopback por padrão; quem expuser precisa de autenticação e
-  rate-limit na frente. Swagger/OpenAPI seguem ligados para uso local; `robots.txt` com
+- Toda rota exige a chave da API (impressão digital SHA-256 no servidor, com
+  validade e escopo; Swagger incluído) e o DELETE exige também a chave de
+  administração. O limite de 120 pedidos por minuto é por IP e em memória;
+  atrás de um proxy, todos dividem a cota do IP dele. `robots.txt` com
   `Disallow: /` acompanha o jar. Sem página própria: OG/favicon/sitemap/UX
   não se aplicam a esta biblioteca.
