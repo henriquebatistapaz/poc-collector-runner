@@ -60,7 +60,23 @@ docker compose up -d postgres
 mvn spring-boot:run
 ```
 
-Defaults: database `social_adapter` on localhost:5432; override `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`. Swagger: `http://localhost:8080/swagger-ui/index.html`. Read and ingest routes remain for local development; the takedown operation requires its separate admin key. Use the authenticated Dashboard for the integrated workflow.
+Defaults: database `social_adapter` on localhost:5432; override `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`. Swagger: `http://localhost:8080/swagger-ui/index.html`. Every route requires the internal API key; the takedown operation also requires its separate admin key. Use the authenticated Dashboard for the integrated workflow.
+
+## API interna e Postman
+
+Toda rota exige a chave, inclusive o Swagger. Sem credencial configurada, vencida ou malformada, a API fica fechada (401).
+
+```bash
+zsh scripts/criar-chave-api.sh total 90   # ou "leitura"; guarda a chave no Chaveiro do Mac
+```
+
+O script mostra o `export INTERNAL_API_CREDENTIAL=...` para subir o servidor: é só a impressão digital, com validade e escopo. A chave vai em `Authorization: Bearer` ou `X-API-Key`.
+
+- **Postman:** importe os dois arquivos de [`postman/`](postman/), escolha o ambiente `poc-collector-runner (local)` e cole a chave na variável secreta `apiKey`. Também dá para importar o OpenAPI de `/v3/api-docs`.
+- **Swagger:** abra <http://localhost:8080/swagger-ui/index.html>; o navegador pede login: usuário livre, senha = chave. Para testar rotas que gravam, use **Authorize**.
+- **Limites:** 120 pedidos por minuto por endereço (429), corpo de até 100 mil bytes (413) e chave `leitura` só para `GET`/`HEAD` (403). O log registra método, rota, status e IP, nunca corpo, filtros nem chave.
+- **`DELETE`:** além da chave `total`, exige `RUNNER_ADMIN_API_KEY`, que no Postman vai na variável `runnerAdminKey`.
+
 
 ## Pending
 
