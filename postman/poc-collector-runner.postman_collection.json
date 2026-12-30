@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "03e9dc7d-8e1c-5637-876f-5d698acd2be4",
+    "name": "poc-collector-runner",
+    "description": "Gerada a partir do OpenAPI. A chave fica só na variável secreta apiKey do ambiente.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{apiKey}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Acesso liberado', () => pm.expect(pm.response.code).to.not.be.oneOf([401, 403, 429]));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /v1/posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "posts"
+          ]
+        },
+        "description": "List persisted normalized social posts, newest publication first"
+      }
+    },
+    {
+      "name": "POST /v1/posts",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/posts",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "posts"
+          ]
+        },
+        "description": "Accept a normalized post unless its source and external ID were seen",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"source\": \"demo\",\n  \"externalId\": \"post-1\",\n  \"author\": \"sample\",\n  \"text\": \"hello\",\n  \"publishedAt\": \"2026-01-01T00:00:00Z\",\n  \"permalink\": \"https://example.test/post-1\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /v1/posts/search",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/v1/posts/search?source=demo",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "posts",
+            "search"
+          ],
+          "query": [
+            {
+              "key": "source",
+              "value": "demo",
+              "disabled": false
+            },
+            {
+              "key": "q",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "from",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "to",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "page",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "size",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        },
+        "description": "Search posts with bounded pagination and optional source, text, and publication-date filters"
+      }
+    },
+    {
+      "name": "DELETE /v1/posts/{source}/{externalId}",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-Runner-Admin-Key",
+            "value": "{{runnerAdminKey}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/v1/posts/:source/:externalId",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "posts",
+            ":source",
+            ":externalId"
+          ],
+          "variable": [
+            {
+              "key": "source",
+              "value": "demo"
+            },
+            {
+              "key": "externalId",
+              "value": "post-1"
+            }
+          ]
+        },
+        "description": "Remove one post by source and external ID using the configured runner admin key"
+      }
+    }
+  ]
+}

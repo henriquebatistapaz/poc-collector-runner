@@ -75,7 +75,7 @@ public class SocialPostController {
     @DeleteMapping("/{source}/{externalId}")
     @Operation(summary = "Remove one post by source and external ID using the configured runner admin key")
     public ResponseEntity<Void> delete(@PathVariable String source, @PathVariable String externalId,
-            @Parameter(hidden = true) @RequestHeader(name = "X-Runner-Admin-Key", required = false) String suppliedKey) {
+            @Parameter(description = "Runner admin key, on top of the internal API key") @RequestHeader(name = "X-Runner-Admin-Key", required = false) String suppliedKey) {
         if (!matchesAdminKey(suppliedKey)) throw new ResponseStatusException(HttpStatus.FORBIDDEN);
         try {
             if (!posts.delete(source, externalId)) throw new ResponseStatusException(HttpStatus.NOT_FOUND);
